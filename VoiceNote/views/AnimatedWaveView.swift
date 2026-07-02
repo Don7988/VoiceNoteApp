@@ -1,5 +1,5 @@
 //
-//  waveView.swift
+//  AnimatedWaveView.swift
 //  VoiceNote
 //
 //  Created by Don Dominic on 02/07/26.
@@ -18,11 +18,11 @@ struct AnimatedWaveView: View {
                 let height = size.height
                 guard width > 0, height > 0 else { return }
 
-                let midHeight = height * 0.7
+                let midHeight = height * 0.6
                 let waveHeight = height * 0.25 * amplitude
 
-                let backPath = wavePath(width: width, height: height,midHeight: midHeight,waveHeight: waveHeight * 0.8,frequency: 2.0,phase: phase * 1.5)
-                context.fill(backPath, with: .color(Color.red.opacity(0.3)))
+                let backPath = wavePath(width: width, height: height,midHeight: midHeight,waveHeight: waveHeight * 0.8,frequency: 5.0,phase: phase * 1.5)
+                context.fill(backPath, with: .color(Color.cyan.opacity(0.9)))
 
             }
         }
@@ -41,8 +41,8 @@ struct AnimatedWaveView: View {
         var x: CGFloat = 0
         while x <= width {
             let relativeX = x / width
-            let sine = sin((relativeX * .pi * frequency) + phase)
-            let y = midHeight + (sine * waveHeight)
+            let sin = sin((relativeX * .pi * frequency) + phase)
+            let y = midHeight + (sin * waveHeight)
             path.addLine(to: CGPoint(x: x, y: y))
             x += step
         }
