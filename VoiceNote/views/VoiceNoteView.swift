@@ -9,7 +9,11 @@ import SwiftUI
 
 struct VoiceNoteView: View {
     @Binding var appName: String
-    @Binding var searchText: String
+    @State var searchText: String
+    @State var showAlert: Bool = false
+    @State var isRecording: Bool = false
+    @State var isSelected: Bool = false
+    @State var playPause: Bool = false
     var screenSpacing: CGFloat = 20
     var body: some View{
         GeometryReader{ geo in
@@ -60,6 +64,9 @@ struct VoiceNoteView: View {
                                         .foregroundStyle(Color.black)
                                     Spacer()
                                 }
+                                .onTapGesture {
+                                    showAlert = true
+                                }
                                 
                             })
                     }
@@ -67,8 +74,33 @@ struct VoiceNoteView: View {
                 .padding(.bottom,20)
                 SavedRecordingsView(savedDate: .constant(Date()), leadingSpacing: .constant(10))
                 Spacer()
-                RecordBtnView()
+                
+                if isRecording{
+                    RecordBtnView(playPause: $playPause,isRecording: $isRecording)
+                        .frame(width: geo.size.width/1.5, height: 50)
+                        .onTapGesture {
+                            playPause.toggle()
+                        }
+                }
+                RoundedRectangle(cornerRadius: 25)
                     .frame(width: geo.size.width/1.5, height: 50)
+                    .overlay{
+                        Text(isRecording ? "Stop" : "Record")
+                            .font(.system(size: 14,weight: .semibold, design: .rounded))
+                            .colorInvert()
+                    }
+                    .padding(.bottom,20)
+                    .onTapGesture {
+                        withAnimation(.linear(duration: 0.3)) {
+                            isRecording = isSelected ? false : true
+                            isSelected.toggle()
+                            playPause = true
+                        }
+                    }
+                    
+            }
+            .alert(isPresented: $showAlert) {
+                Alert(title: Text("This is feature is not available"),dismissButton: .cancel())
             }
         }
     }
@@ -76,5 +108,5 @@ struct VoiceNoteView: View {
 }
 
 #Preview {
-    VoiceNoteView(appName: .constant("App Name"), searchText: .constant(""))
+    VoiceNoteView(appName: .constant("App Name"), searchText: "")
 }

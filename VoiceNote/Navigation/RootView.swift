@@ -19,7 +19,7 @@ struct RootView: View {
                 if showSplash{
                     SplashView(showSplash: $showSplash)
                 }else{
-                    VoiceNoteView(appName: $appName, searchText: $search)
+                    VoiceNoteView(appName: $appName, searchText: "")
                 }
             }
             .navigationBarBackButtonHidden(true)

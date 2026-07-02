@@ -8,16 +8,30 @@
 import SwiftUI
 
 struct RecordBtnView: View {
-    @State private var progress: CGFloat = 0
+    @State var progress: CGFloat = 0
+    @Binding var playPause: Bool
+    @Binding var isRecording: Bool
+    
     var body: some View {
         GeometryReader { geometry in
             ZStack {
                 RoundedRectangle(cornerRadius: geometry.size.height / 2)
                     .fill(Color.gray.opacity(0.2))
-
-                AnimatedWaveView()
-                    .frame(width: geometry.size.width,
-                           height: geometry.size.height)
+                if isRecording {
+                    AnimatedWaveView()
+                        .frame(width: geometry.size.width,
+                               height: geometry.size.height)
+                        .opacity(playPause ? 1 : 0.2)
+                    HStack {
+                        Image(systemName: playPause ? "pause" : "play.fill")
+                            .resizable()
+                            .bold()
+                            .frame(width: 14, height: 14)
+                            .scaledToFit()
+                        Text("Time")
+                    }
+                    
+                }
             }
             .clipShape(
                 RoundedRectangle(cornerRadius: geometry.size.height / 2)
