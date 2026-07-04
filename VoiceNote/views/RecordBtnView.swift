@@ -8,9 +8,11 @@
 import SwiftUI
 
 struct RecordBtnView: View {
-    @State var progress: CGFloat = 0
-    @Binding var playPause: Bool
     @Binding var isRecording: Bool
+    var isPaused: Bool = false
+    var elapsedTime: TimeInterval = 0
+    var audioLevel: CGFloat = 0.5
+    var onPauseTapped: (() -> Void)?
     
     var body: some View {
         GeometryReader { geometry in
@@ -18,29 +20,40 @@ struct RecordBtnView: View {
                 RoundedRectangle(cornerRadius: geometry.size.height / 2)
                     .fill(Color.gray.opacity(0.2))
                 if isRecording {
-                    AnimatedWaveView()
+                    AnimatedWaveView(amplitude: isPaused ? 0.05 : audioLevel)
                         .frame(width: geometry.size.width,
                                height: geometry.size.height)
-                        .opacity(playPause ? 1 : 0.2)
-                    HStack {
-                        Image(systemName: playPause ? "pause" : "play.fill")
+                        .opacity(isPaused ? 0.2 : 1)
+                    HStack(spacing: 12) {
+                        // Pause/Resume button
+                        Image(systemName: isPaused ? "play.fill" : "pause.fill")
                             .resizable()
-                            .bold()
-                            .frame(width: 14, height: 14)
-                            .scaledToFit()
-                        Text("Time")
+                            .frame(width: 12, height: 12)
+                            
+                        // Timer
+                        Text(formattedTime)
+                            .font(.system(size: 14, weight: .medium, design: .monospaced))
+                            .foregroundStyle(.white)
                     }
-                    
                 }
+            }
+            .onTapGesture {
+                onPauseTapped?()
             }
             .clipShape(
                 RoundedRectangle(cornerRadius: geometry.size.height / 2)
             )
         }
     }
-    private func startWaveAnimation() {
-        withAnimation(.linear(duration: 2).repeatForever(autoreverses: false)) {
-            progress = 1
-        }
+    
+    private var formattedTime: String {
+        let minutes = Int(elapsedTime) / 60
+        let seconds = Int(elapsedTime) % 60
+        return String(format: "%02d:%02d", minutes, seconds)
+    }
+    
+    private var blinkOpacity: Double {
+        // Simple always-on for non-paused state; animation handled by the wave
+        1.0
     }
 }

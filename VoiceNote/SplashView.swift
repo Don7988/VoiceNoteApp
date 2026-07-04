@@ -12,7 +12,7 @@ struct SplashView: View {
     
     var body: some View {
         ZStack{
-            Color.blue.ignoresSafeArea()
+            Color.black.ignoresSafeArea()
             VStack{
                 Image(systemName: "waveform")
                     .font(.system(size: 80))
